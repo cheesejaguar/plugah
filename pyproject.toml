@@ -3,7 +3,7 @@ name = "plugah"
 version = "0.2.0"
 description = "Multi-agent orchestration system with organizational hierarchy"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.14"
 license = { text = "MIT" }
 authors = [
     { name = "Plugah Team", email = "hello@plugah.ai" }
@@ -26,7 +26,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "crewai>=0.1.0",
+    "crewai>=1.15.47,<2",
     "pydantic>=2.0.0",
     "typing-extensions>=4.0.0",
     "networkx>=3.0",
@@ -56,14 +56,16 @@ dev = [
     "pre-commit>=3.0.0",
 ]
 demo = [
-    "fastapi>=0.110.0",
+    "fastapi>=0.162.5",
+    "starlette>=1.7.0",
     "uvicorn[standard]>=0.27.0",
     "sse-starlette>=2.0.0",
     "aiofiles>=23.0.0",
-    "python-multipart>=0.0.6",
+    "python-multipart>=0.0.31",
 ]
 http = [
-    "fastapi>=0.110.0",
+    "fastapi>=0.162.5",
+    "starlette>=1.7.0",
     "uvicorn[standard]>=0.27.0",
 ]
 tools = [
