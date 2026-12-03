@@ -1,5 +1,6 @@
 import asyncio
 import json
+from contextlib import aclosing
 
 import pytest
 
@@ -22,10 +23,11 @@ async def test_event_bus_publish_subscribe():
     events: list[Event] = []
 
     async def consume():
-        async for ev in bus.subscribe():
-            events.append(ev)
-            if len(events) == 2:
-                break
+        async with aclosing(bus.subscribe()) as stream:
+            async for ev in stream:
+                events.append(ev)
+                if len(events) == 2:
+                    break
 
     consumer = asyncio.create_task(consume())
     await _wait_for_subscribers(bus, 1)
@@ -40,7 +42,7 @@ async def test_event_bus_publish_subscribe():
     data = json.loads(events[0].to_ndjson())
     assert data["type"] == "PHASE_CHANGE"
     assert data["text"] == "startup"
-    # Breaking out of the generator unregisters the subscriber
+    # Closing the generator unregisters the subscriber
     assert bus._subscribers == []
 
 
@@ -51,9 +53,10 @@ async def test_event_bus_fans_out_to_all_subscribers():
     got_b: list[str] = []
 
     async def consume(sink: list[str]):
-        async for ev in bus.subscribe():
-            sink.append(ev.text or "")
-            break
+        async with aclosing(bus.subscribe()) as stream:
+            async for ev in stream:
+                sink.append(ev.text or "")
+                break
 
     tasks = [asyncio.create_task(consume(got_a)), asyncio.create_task(consume(got_b))]
     await _wait_for_subscribers(bus, 2)
