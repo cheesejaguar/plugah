@@ -267,7 +267,7 @@ class CrewBuilder:
         crew = Crew(
             agents=unique_agents,
             tasks=ordered_tasks,
-            verbose=2,
+            verbose=True,
             process="sequential",  # Could be "hierarchical" for complex orgs
         )
 
