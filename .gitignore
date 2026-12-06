@@ -57,6 +57,7 @@ coverage.xml
 # Project specific
 .runs/
 *.log
+/target/
 
 # Node.js (for frontend)
 node_modules/

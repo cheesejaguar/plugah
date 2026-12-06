@@ -1,0 +1,9 @@
+{
+  "title": "Inventory reconciliation",
+  "goal": "Audit stock counts and identify the shelves that require a recount.",
+  "deliverables": ["A discrepancy report listing the SKU and follow-up for every mismatch"],
+  "success_criteria": ["Account for all assigned SKUs", "Report every mismatch", "Use exact SKU identifiers"],
+  "constraints": ["Read-only analyses", "Use synthetic data for the demo"],
+  "answers": {},
+  "budget": {"soft_micros": 0, "hard_micros": 0}
+}
