@@ -20,7 +20,7 @@
       "input_overhead_tokens": 256,
       "input_price": 0,
       "output_price": 0,
-      "json_mode": true,
+      "json_schema_mode": true,
       "output_field": "max_tokens"
     }
   }

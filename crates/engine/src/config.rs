@@ -48,6 +48,8 @@ pub struct Route {
     #[serde(default)]
     pub json_mode: bool,
     #[serde(default)]
+    pub json_schema_mode: bool,
+    #[serde(default)]
     pub output_field: OutputField,
 }
 
@@ -82,6 +84,7 @@ impl Config {
                     input_price: 0,
                     output_price: 0,
                     json_mode: false,
+                    json_schema_mode: false,
                     output_field: OutputField::default(),
                 },
             )]),

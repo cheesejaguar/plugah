@@ -17,6 +17,7 @@ use crate::{
 pub struct ModelRequest {
     pub system: String,
     pub input: Value,
+    pub output_schema: Value,
     pub max_output_tokens: u32,
 }
 
@@ -142,7 +143,12 @@ impl Providers {
             OutputField::MaxCompletionTokens => "max_completion_tokens",
         };
         body[field] = json!(request.max_output_tokens);
-        if route.json_mode {
+        if route.json_schema_mode {
+            body["response_format"] = json!({
+                "type":"json_schema",
+                "json_schema":{"name":"plugah_output","schema":request.output_schema,"strict":true}
+            });
+        } else if route.json_mode {
             body["response_format"] = json!({"type":"json_object"});
         }
         let mut outgoing = self.client.post(url.clone()).json(&body);

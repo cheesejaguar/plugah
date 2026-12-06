@@ -337,6 +337,12 @@ fn model_request(
     ModelRequest {
         system,
         input,
+        output_schema: if phase == Phase::Review {
+            json!({"type":"object","required":["accepted","feedback"],"additionalProperties":false,
+                "properties":{"accepted":{"type":"boolean"},"feedback":{"type":"string","maxLength":4096}}})
+        } else {
+            task.contract.output_schema.clone()
+        },
         max_output_tokens: turn.max_output_tokens,
     }
 }
@@ -362,11 +368,17 @@ fn select_route(
 ) -> Result<ModelSelection> {
     let mut routes = Vec::new();
     let bytes = request.system.len() + serde_json::to_vec(&request.input)?.len();
+    let schema_bytes = serde_json::to_vec(&request.output_schema)?.len();
     for name in std::iter::once(&turn.route).chain(turn.fallback.as_ref()) {
         let Some(route) = control.config.routes.get(name) else {
             continue;
         };
-        let bound = bytes as u64 + u64::from(route.input_overhead_tokens);
+        let constrained = if route.json_schema_mode {
+            schema_bytes
+        } else {
+            0
+        };
+        let bound = (bytes + constrained) as u64 + u64::from(route.input_overhead_tokens);
         let output = u64::from(request.max_output_tokens);
         if bound + output > u64::from(route.max_context_tokens) {
             continue;

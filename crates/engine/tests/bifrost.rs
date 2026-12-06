@@ -34,6 +34,8 @@ struct Gateway {
 }
 
 async fn complete(State(gateway): State<Arc<Gateway>>, Json(body): Json<Value>) -> Response {
+    assert_eq!(body["response_format"]["type"], "json_schema");
+    assert!(body["response_format"]["json_schema"]["schema"].is_object());
     let n = gateway.in_flight.fetch_add(1, Ordering::SeqCst) + 1;
     gateway.peak.fetch_max(n, Ordering::SeqCst);
     tokio::time::sleep(Duration::from_millis(50)).await;
@@ -95,6 +97,7 @@ async fn gateway_routes_share_capacity_and_settle_retries_and_manager_revision()
     let route = config.routes.get_mut("default").unwrap();
     route.input_price = 1_000_000;
     route.output_price = 1_000_000;
+    route.json_schema_mode = true;
     let alias = route.clone();
     config.routes.insert("alternate".into(), alias);
     let mut plan = inventory(3, "default", true)?;

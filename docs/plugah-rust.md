@@ -41,6 +41,8 @@ Each model task names a `route`, an optional `fallback`, and `max_output_tokens`
 
 Copy the example config into the run directory. Set `provider.chat_url` to the complete gateway endpoint, `model` to the configured `provider/model` or alias, and `slots` to the tested concurrency of the backing model server. Group aliases served by the same model server under the same `backend`. The example expects a Bifrost virtual key in `BIFROST_API_KEY`. Omit the `key_env` field only for a configured, unauthenticated loopback gateway. [Example Bifrost config](../examples/bifrost.json)
 
+The example enables `json_schema_mode` for the local llama.cpp route. Enable this mode when the gateway and model support JSON Schema response formats. For a route that supports general JSON mode, set `json_mode` to `true` and `json_schema_mode` to `false`. Plugah validates returned artifacts against their task contracts in either mode.
+
 ```zsh
 export PLUGAH_STATE_DIR="$PWD/.runs/plugah-bifrost-runs"
 mkdir -p "$PLUGAH_STATE_DIR"

@@ -49,10 +49,12 @@ pub fn inventory_plan(count: usize, route: &str, review: bool, use_tools: bool) 
             use_tools.then_some("inventory.inspect"),
         ));
         let sku = format!("SKU-{index:02}");
-        tasks.push(Task {id:format!("stock-{index:02}"),owner:worker,instructions:"Check the assigned stock count. Set difference to observed minus expected. Set recount to true exactly when the difference is nonzero.".into(),
+        let mut output_schema = report_schema.clone();
+        output_schema["properties"]["sku"]["const"] = json!(sku);
+        tasks.push(Task {id:format!("stock-{index:02}"),owner:worker,instructions:"Check the assigned stock count. Copy the SKU from data.sku. Subtract expected from observed to get difference. For example, when observed is 9 and expected is 12, difference is -3 and recount is true. When the counts match, difference is 0 and recount is false.".into(),
             input:json!({"sku":sku,"expected":20+index,"observed":20+index-index%3}),dependencies:vec![],
             contract:Contract {input_schema:inputs(count_schema.clone(),json!({"type":"object","maxProperties":0})),
-                output_schema:json!({"allOf":[report_schema,{"properties":{"sku":{"const":sku}}}]}),
+                output_schema,
                 done:"Return the assigned SKU, signed difference, and whether a recount is needed.".into()},
             operation:operation(route,192,use_tools.then_some("inventory.inspect")),review:review.then(||turn(route,192)),max_attempts:3});
     }
