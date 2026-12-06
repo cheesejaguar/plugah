@@ -1,0 +1,27 @@
+{
+  "max_active": 64,
+  "max_runs": 32,
+  "backends": {
+    "mac-mini": {
+      "slots": 2,
+      "timeout_ms": 90000,
+      "provider": {
+        "kind": "bifrost",
+        "chat_url": "http://127.0.0.1:8080/v1/chat/completions",
+        "key_env": "BIFROST_API_KEY"
+      }
+    }
+  },
+  "routes": {
+    "default": {
+      "backend": "mac-mini",
+      "model": "mac-local/inventory-small",
+      "max_context_tokens": 4096,
+      "input_overhead_tokens": 256,
+      "input_price": 0,
+      "output_price": 0,
+      "json_schema_mode": true,
+      "output_field": "max_tokens"
+    }
+  }
+}

@@ -7,7 +7,19 @@
 
 Multi-agent orchestration system with organizational hierarchy - dynamically generates and manages AI agent organizations to deliver projects within budget constraints.
 
+## Rust implementation
+
+Run a 32-specialist project with a local fixture provider from this repository root.
+
+```bash
+cargo run --release --locked -p plugahctl -- demo --agents 32 --review
+```
+
+The Rust coordinator persists plans, task leases, budgets, artifacts, and events. It supports Bifrost inference, manager review, plan revisions, and an authenticated operator API. [Mac Mini setup and operator guide](docs/plugah-rust.md) · [Architecture and requirements](docs/plugah-redesign.md)
+
 ## Overview
+
+The sections below document the original Python implementation and the project goals that informed the Rust redesign.
 
 Plugah.ai creates a virtual organization of AI agents to tackle complex projects. While the system uses a business hierarchy metaphor for organization (CEO → VPs → Directors → Managers → ICs), agents can take on any role or job title needed for your specific project - from Software Engineers and Data Scientists to Game Designers, Research Analysts, Content Writers, or Domain Specialists. The system features:
 
